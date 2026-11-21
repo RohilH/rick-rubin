@@ -8,8 +8,8 @@ Parameter names below are Ableton Live's. In Logic the same `effects`, `sends`, 
 
 ```
 rick-rubin reference add ~/Music/some-released-track.wav ...   # once; any format; only measurements are kept, shared by all projects
-rick-rubin reference list
-rick-rubin reference compare <dir>                              # the Live capture (live.wav) against the shelf -> reference.md
+rick-rubin reference list [--genre TH|BH|PH]                    # names start with the genre: TH, BH, PH
+rick-rubin reference compare <dir> [--genre BH,PH]                              # the Live capture (live.wav) against the shelf -> reference.md
 ```
 
 It measures, on the loudest 30 seconds: loudness and crest (density), tonal balance per band and tilt, stereo side energy overall and per band, low-end pump (off-beat vs kick), transient contrast and top-end activity; and for development: how much the spectrum changes from one 2-bar block to the next, the share of near-identical blocks, texture changes per minute (2-bar blocks that differ clearly from the one before, in level or — with the level taken out — in which bands carry the energy, so a layer swapped for another at equal loudness counts) and loudness range. Each line is placed against the references' min–median–max, and whatever falls outside is listed.

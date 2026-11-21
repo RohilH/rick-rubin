@@ -153,6 +153,8 @@ def _main(argv: list[str] | None = None) -> int:
                                             "optionally followed by a wav (default: its live.wav, else preview.wav) · stems: the "
                                             "reference part (from `isolate`) then your track's captured/bounced part(s)")
     s.add_argument("--bpm", type=float, help="stems: the tempo both are at (for the pump measure)")
+    s.add_argument("--genre", help="list, compare: only the references of this genre, by name prefix: TH (tech house), BH (bass house), "
+                                   "PH (progressive house); several for a hybrid, e.g. BH,PH. compare defaults to song.meta['genre']")
 
     s = sub.add_parser("transcribe", help="syllables of a vocal sample with bar.beat.sixteenth positions and ms offsets (cached; shown in score.md)")
     s.add_argument("dir")
@@ -511,6 +513,10 @@ def _main(argv: list[str] | None = None) -> int:
             print(device_text(hit) + "\n")
     elif a.cmd == "reference":
         from . import reference as ref
+        try:
+            ref.genre_codes(a.genre)
+        except ValueError as e:
+            ap.error(str(e))
         if a.action == "add":
             if not a.paths:
                 ap.error("reference add needs audio files")
@@ -523,9 +529,9 @@ def _main(argv: list[str] | None = None) -> int:
             profs = [ref.profile(Path(x), Path(x).name, bpm=a.bpm) for x in a.paths]
             print(ref.compare_stems(profs[0], profs[1:]))
         elif a.action == "list":
-            shelf = ref.load_shelf()
+            shelf = ref.shelf_for(a.genre)
             print(ref.SUMMARY_HEAD + "\n" + "\n".join(ref.summary_row(x) for x in shelf))
-            print(f"{len(shelf)} references")
+            print(f"{len(shelf)} references" + (f" ({a.genre})" if a.genre else ""))
         else:
             shelf = ref.load_shelf()
             if not shelf:
@@ -539,6 +545,15 @@ def _main(argv: list[str] | None = None) -> int:
             if wav == proj.preview_path:
                 print("(no Live capture: comparing the offline preview — its loudness, punch and width are not Live's)\n")
             song = proj.load()
+            genre = a.genre or song.meta.get("genre")
+            if genre:
+                shelf = ref.shelf_for(genre, shelf)
+                if len(shelf) < 3:
+                    ap.error(f"only {len(shelf)} reference(s) for {genre}: add more (file names starting TH, BH or PH) or pass --genre")
+                print(f"(references: {', '.join(ref.GENRES[c] for c in ref.genre_codes(genre))}, {len(shelf)} tracks)\n")
+            else:
+                print(f"(no genre given: all {len(shelf)} references pooled, so width, pump and balance ranges mix genres; "
+                      "set song.meta['genre'] or pass --genre TH|BH|PH)\n")
             text = ref.compare(ref.profile(wav, f"{song.title} ({wav.name})", bpm=song.bpm), shelf)
             if wav.resolve() == proj.live_path.resolve():       # reference.md is the reading of the full Live capture only
                 (proj.root / "reference.md").write_text(text)
