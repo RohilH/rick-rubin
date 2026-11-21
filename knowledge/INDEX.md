@@ -6,7 +6,8 @@ systems). Section 1 lists every card once, by topic, with what it gives you. Sec
 genre tag. Section 3 lists the digests. Section 4 lists pairs of cards that teach the same thing.
 
 Read with: [PRINCIPLES.md](PRINCIPLES.md) (themes across creators), [FINISHED.md](FINISHED.md) (is this track
-finished?), [TOOLS.md](TOOLS.md) (what they use and what Rohil has), and the genre guides
+finished?), [TOOLS.md](TOOLS.md) (what they use and what Rohil has), [which genre is this?](genres/README.md)
+(the three side by side, choosing, hybrids), and the genre guides
 [tech house](genres/tech-house.md), [bass house](genres/bass-house.md), [progressive house](genres/progressive-house.md).
 Every card is `status: untested`: nothing has been run in Logic and judged by ear yet.
 

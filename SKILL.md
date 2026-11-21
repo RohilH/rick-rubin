@@ -47,7 +47,8 @@ Read only the files the job needs. `docs/LOGIC.md` has setup and the troubleshoo
 `knowledge/` holds digests of videos by the creators Rohil follows (Ryos, Moonboy, Alex Rome) as technique cards:
 what it is, when to use it, the settings, how to do it in Logic and Serum 2 with his plug-ins, how to check it by
 measurement, and the source with a timestamp. Read `knowledge/PRINCIPLES.md` before giving production advice,
-`knowledge/FINISHED.md` before judging whether a track is done, `knowledge/genres/<genre>.md` before starting or
+`knowledge/FINISHED.md` before judging whether a track is done, `knowledge/genres/README.md` to decide which genre
+a job is (or how to split a hybrid), `knowledge/genres/<genre>.md` before starting or
 finishing a track in tech house, bass house or progressive house, and look in `knowledge/INDEX.md` for cards on
 the job at hand (by topic and by genre). `knowledge/TOOLS.md` says what the creators use and what he has instead. When you use
 a card, name it and its creator to Rohil (PREFERENCES §10). Cards are `untested` until someone runs them here and
@@ -101,7 +102,7 @@ rick-rubin init <dir> --title "..." --bpm 126 --key "A minor"
 rick-rubin check | build | score | eval | view | preview | midi <dir> [--bars A-B] [--tracks ...]
 rick-rubin ab <dir> name=value ... [--live]      rick-rubin --set name=value <command> ...
 rick-rubin push <dir> [--serum-live]             rick-rubin capture <dir> [--bars A-B] [--tracks ...]
-rick-rubin reference add <files...> | list | compare <dir> | stems ref.wav mine.wav
+rick-rubin reference add <files...> | list [--genre TH|BH|PH] | compare <dir> [--genre BH,PH] | stems ref.wav mine.wav
 rick-rubin width | spectrum | hits | compare <dir> ...
 rick-rubin sample | samples | audition | transcribe | retime | notes <dir> ...
 rick-rubin remember <dir> --strategy ... --decisions ... --reasoning ... --outstanding ...

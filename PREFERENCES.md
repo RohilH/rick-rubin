@@ -95,7 +95,18 @@ He is early in his production career (said 2026-11-20). He wants to make **progr
 **tech house** and **bass house**, which he thinks are easier to start with. So: default to tech house or bass house
 when the genre is open; explain in plain words; prefer a few strong, simple parts over many clever ones; and judge
 "finished" by the checklist in `knowledge/` rather than by how much is in the project. His references for those
-genres are on the shelf (`rick-rubin reference list`: TH, BH and PH prefixes).
+genres are on the shelf (`rick-rubin reference list --genre TH|BH|PH`, nine each).
+
+He said on 2026-11-21 that the copilot should know the fundamentals of each of the three genres and choose which
+one applies to the job in hand, not be retargeted to one. `knowledge/genres/README.md` is how it chooses; say the
+choice and the reason in a line, and he can overrule it.
+
+What he plays as a DJ (Romix), measured from seven rekordbox sets on 2026-11-20 by tracklist, tempo and key, not
+by ear: about 80% edits, remixes and mashups of known vocals (2008 to 2016 pop, hip-hop, indie anthems, Bollywood)
+over house drops at 126 to 132 BPM. Night club sets are about 80% minor and lean to bass house and festival
+mashups; daytime and sunset sets are mostly major-key progressive house; hotel sets with Keesh are afro house at
+120 to 124, which has no guide here yet. Plain tech house is a small share of his sets. His own signature is
+Bollywood vocals over EDM drops. So most of his jobs are hybrids: a vocal he already has, and a drop to write.
 
 ## 10. Teach while doing
 

@@ -290,6 +290,31 @@ def load_shelf() -> list[Profile]:
     return [Profile(**d) for d in json.loads(p.read_text())]
 
 
+GENRES = {"TH": "tech house", "BH": "bass house", "PH": "progressive house"}
+
+
+def genre_codes(text: str | None) -> list[str]:
+    """'PH', 'progressive house', 'bass-house, prog' -> ['PH'], ['PH'], ['BH', 'PH']. A hybrid names more than one."""
+    out = []
+    for part in (text or "").replace("+", ",").replace("/", ",").split(","):
+        w = part.strip().lower().replace("-", " ")
+        if not w:
+            continue
+        code = next((c for c, n in GENRES.items() if w == c.lower() or w == n or n.startswith(w) or w.startswith(n.split()[0])), None)
+        if code is None:
+            raise ValueError(f"unknown genre {part.strip()!r}: use {', '.join(f'{c} ({n})' for c, n in GENRES.items())}")
+        if code not in out:
+            out.append(code)
+    return out
+
+
+def shelf_for(genre: str | None, shelf: list[Profile] | None = None) -> list[Profile]:
+    """The references of one genre (or several, for a hybrid), by the TH / BH / PH prefix of their names. No genre: all."""
+    shelf = load_shelf() if shelf is None else shelf
+    codes = genre_codes(genre)
+    return [p for p in shelf if p.name.split(" ", 1)[0] in codes] if codes else shelf
+
+
 def add_references(files: list[str | Path], progress=None) -> list[Profile]:
     """Profile audio files (any format ffmpeg reads) and put them on the shelf, replacing same-named entries."""
     import json
